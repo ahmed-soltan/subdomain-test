@@ -47,6 +47,10 @@ export default async function SubdomainPage({
         </Link>
       </div>
 
+      <Link href={`${protocol}://${subdomain}.${rootDomain}/dashboard`} className="text-sm text-gray-500 hover:text-gray-700 transition-colors">
+        Dashboard
+      </Link>
+
       <div className="flex-1 flex items-center justify-center">
         <div className="text-center">
           <div className="text-9xl mb-6">{subdomainData.emoji}</div>

@@ -44,14 +44,18 @@ export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const subdomain = extractSubdomain(request);
 
+  console.log(subdomain)
+  console.log(pathname)
+
   if (subdomain) {
     // Block access to admin page from subdomains
     if (pathname.startsWith('/admin')) {
       return NextResponse.redirect(new URL('/', request.url));
     }
 
+
     // For the root path on a subdomain, rewrite to the subdomain page
-    if (pathname === '/') {
+    if (pathname === '/dashboard') {
       return NextResponse.rewrite(new URL(`/s/${subdomain}`, request.url));
     }
   }
